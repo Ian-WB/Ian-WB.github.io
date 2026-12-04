@@ -4,11 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ian Wanderley · Unity Gameplay Programmer</title>
-  <meta name="description" content="Ian Wanderley: Unity &amp; C# gameplay programmer from João Pessoa, Brazil. Lead programmer on a 4-player co-op shooter released publicly on itch.io; player controllers, animation, combat, and enemy AI across four games." />
+  <meta name="description" content="Ian Wanderley: Unity &amp; C# gameplay programmer from João Pessoa, Brazil. Player controllers, melee combat, hit feedback and weapons. Lead programmer on a local co-op shooter released publicly on itch.io. Open to remote roles." />
+  <link rel="canonical" href="https://ian-wb.github.io/" />
+  <meta name="theme-color" content="#07090f" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+
+  <!-- Link previews (LinkedIn, Discord, WhatsApp, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ian-wb.github.io/" />
+  <meta property="og:title" content="Ian Wanderley · Unity Gameplay Programmer" />
+  <meta property="og:description" content="Unity &amp; C# gameplay programmer: player controllers, melee combat, hit feedback and weapons. Open to remote roles." />
+  <meta property="og:image" content="https://ian-wb.github.io/assets/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ian Wanderley, Unity Gameplay Programmer, over a gameplay frame from Vermins" />
+  <meta name="twitter:card" content="summary_large_image" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
 
@@ -19,7 +35,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
         <span>Ian Wanderley</span>
       </a>
-      <nav class="nav__menu" aria-label="Primary">
+      <nav class="nav__menu" id="primary-menu" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
         <a href="#experience">Engineering</a>
@@ -33,11 +49,13 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 0H5C2.24 0 0 2.24 0 5v14c0 2.76 2.24 5 5 5h14c2.76 0 5-2.24 5-5V5c0-2.76-2.24-5-5-5zM8 19H5V8h3v11zM6.5 6.73a1.77 1.77 0 1 1 0-3.54 1.77 1.77 0 0 1 0 3.54zM20 19h-3v-5.6c0-1.34-.48-2.25-1.67-2.25-.91 0-1.45.61-1.69 1.2-.09.21-.11.5-.11.79V19h-3V8h3v1.3c.4-.62 1.12-1.5 2.72-1.5 1.99 0 3.75 1.3 3.75 4.1V19z"/></svg>
         </a>
       </div>
-      <button class="nav__toggle" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav__toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="primary-menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
+
+  <main>
 
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
@@ -49,14 +67,19 @@
       </h1>
       <p class="hero__tagline">
         Unity &amp; C# gameplay programmer. I build the systems players feel
-        every frame: movement, animation, combat, enemy AI. Lead programmer
-        on a co-op shooter released on itch.io, with core systems across three
-        more games. João Pessoa, Brazil · open to entry-level roles.
+        every frame: movement, melee combat, hit feedback, weapons. Now on
+        Vermins, an action RPG in development; before that, lead programmer on
+        Dark Side of Horror, a co-op shooter released publicly on itch.io.
+        João Pessoa, Brazil · open to remote entry-level roles.
       </p>
       <div class="hero__cta">
         <a href="#projects" class="btn btn--primary">
           See the projects
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a href="assets/Ian_Wanderley_Resume.pdf" class="btn btn--ghost" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+          Resume (PDF)
         </a>
         <a href="mailto:ian.wb1@hotmail.com" class="btn btn--ghost">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
@@ -79,42 +102,44 @@
 
   <!-- ============ ABOUT ============ -->
   <section class="section" id="about">
-    <div class="section__inner reveal">
-      <h2 class="section__title">About <span class="grad">Ian</span></h2>
-      <p class="section__lead">
-        I'm Ian, a Unity gameplay programmer from João Pessoa, Brazil. Across
-        four games in the Tecnólogo em Jogos Digitais (Game Development
-        Associate Degree) at PUC Minas, I owned player controllers, animation,
-        combat, enemy AI, and the architecture that holds them together. The
-        most recent, Dark Side of Horror, was released publicly on itch.io
-        with me as lead programmer.
+    <div class="section__inner">
+      <h2 class="section__title reveal">About <span class="grad">Ian</span></h2>
+      <p class="section__lead reveal">
+        I'm Ian, a Unity gameplay programmer from João Pessoa, Brazil. I
+        studied the Tecnólogo em Jogos Digitais (Game Development Associate
+        Degree) at PUC Minas from 2023 to 2026. In its team projects I built
+        player controllers, melee and ranged combat, hit feedback, enemy
+        targeting, and loot. I was lead programmer on Dark Side of Horror,
+        released publicly on itch.io, and I'm a gameplay programmer on
+        Vermins, an action RPG in development.
       </p>
 
       <div class="about-card reveal">
         <div class="about-card__col">
           <h3>My journey</h3>
           <p>
-            Every project pulled me toward the same work: the systems a player
-            touches every second. How a character moves and animates, how a
-            weapon answers the trigger, how an enemy decides to chase, and how
-            those pieces stay clean enough to survive a semester of iteration.
+            Every project pulled me toward the systems players touch every
+            second: how a character moves and animates, how a weapon answers
+            the trigger, how an enemy picks its target, and how that code stays
+            clean across a semester of iteration.
             I like owning a system end to end, from the rough first pass to the
             version that finally feels right.
           </p>
           <p>
-            I'm looking for an entry-level, trainee, or internship role where I
-            can build gameplay systems alongside experienced engineers. Combat
-            and character work are my strongest ground, but I'll gladly take on
-            anything across gameplay or engine programming.
+            I'm looking for an entry-level, trainee, or internship role, remote
+            or in João Pessoa, where I can build gameplay systems alongside
+            experienced engineers. Combat and character systems are my
+            strongest areas, and I'm happy to take on any gameplay programming
+            work.
           </p>
         </div>
         <ul class="about-card__focus">
-          <li>Player controllers (3D and orbital)</li>
-          <li>Character setup end-to-end (rig → Animator → IK)</li>
-          <li>Weapons, damage, hit feedback</li>
-          <li>Finite state machines</li>
-          <li>Lock-on targeting (viewport-space)</li>
-          <li>NavMesh enemy AI</li>
+          <li>Player controllers (click-to-move, 3D, touch, orbital)</li>
+          <li>Melee combat: combos, dodge, game feel</li>
+          <li>Hit feedback driven by C# events</li>
+          <li>Data-driven weapons (ScriptableObjects)</li>
+          <li>Enemy targeting and wave scaling</li>
+          <li>Loot, equipment, and saves</li>
         </ul>
       </div>
 
@@ -123,29 +148,29 @@
           <div class="focus-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
           </div>
-          <h4>Engine &amp; language</h4>
-          <p>Unity 6 · C# · the new Input System · URP · ScriptableObjects · Cinemachine · NavMesh · Animation Rigging</p>
+          <h3>Engine &amp; language</h3>
+          <p>Unity 6 · C# · Input System · URP · ScriptableObjects · NavMesh · Animation Events · Animation Rigging · Cinemachine</p>
         </div>
         <div class="focus-card">
           <div class="focus-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2"/></svg>
           </div>
-          <h4>Player &amp; character</h4>
-          <p>CharacterController movement · Animator integration · Two-Bone IK · finite state machines · camera-relative locomotion · stamina systems</p>
+          <h3>Player &amp; character</h3>
+          <p>Click-to-move on the NavMesh · 2D blend-tree locomotion · Animator integration · Two-Bone IK · stamina · touch and grid movement</p>
         </div>
         <div class="focus-card">
           <div class="focus-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/><line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/></svg>
           </div>
-          <h4>Combat &amp; enemies</h4>
-          <p>Data-driven weapons (ScriptableObjects) · spread &amp; burst fire · viewport-space lock-on · NavMesh-driven enemies · multi-phase bosses · co-op down/revive</p>
+          <h3>Combat &amp; enemies</h3>
+          <p>Three-hit combo timed by Animation Events · dodge roll · hit pause, particles &amp; damage numbers · data-driven weapons · closest-player targeting · wave scaling · three-phase boss · co-op down &amp; revive</p>
         </div>
         <div class="focus-card">
           <div class="focus-card__icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg>
           </div>
-          <h4>Architecture</h4>
-          <p>Interface-driven design · event-driven gameplay · object pooling · force composition · Cinemachine TargetGroup</p>
+          <h3>Architecture &amp; workflow</h3>
+          <p>C# events · interfaces · ScriptableObject data with plain C# runtime state · object pooling · Git feature branches · code review</p>
         </div>
       </div>
     </div>
@@ -156,25 +181,63 @@
     <div class="section__inner">
       <h2 class="section__title reveal">Selected <span class="grad">Projects</span></h2>
       <p class="section__lead reveal">
-        Four team games. Every card says what the game is, exactly what I
-        built, and where to play it or read the code.
+        PUC Minas team games, newest first, followed by the 2026 remake of
+        Survival-Chaos that I direct. Every card says what the game is, my
+        role, and where to play it or read the code.
       </p>
 
       <div class="projects">
 
         <article class="project reveal">
           <div class="project__media">
-            <span class="project__badge">Featured</span>
-            <img src="assets/projects/DSOH_Gameplay.png" alt="Dark Side of Horror gameplay" loading="lazy" />
+            <span class="project__badge">In development</span>
+            <video class="project__loop" muted loop playsinline preload="none" poster="assets/projects/Vermins_Gameplay.webp" aria-label="Vermins gameplay: the player fights a rat boss in a sewer dungeon">
+              <source src="assets/projects/Vermins_Loop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="project__body">
+            <h3>Vermins</h3>
+            <p class="project__meta">Gameplay Programmer · 2026</p>
+            <p>
+              An isometric action RPG with a hub city and dungeons, made by a
+              PUC Minas team. I programmed the player character and the melee
+              combat: click-to-move on the NavMesh, a three-hit combo with a
+              finisher, a dodge roll, and hit feedback driven by C# events.
+            </p>
+            <p class="project__tech-label">Technologies Used:</p>
+            <ul class="tag-row">
+              <li>Unity 6</li><li>C#</li><li>NavMesh</li><li>Melee combat</li><li>Animation Events</li><li>Loot</li>
+            </ul>
+            <div class="project__footer">
+              <div class="project__footer-col">
+                <strong>PUC Minas</strong>
+                <span>School</span>
+              </div>
+              <div class="project__footer-col">
+                <strong>PC</strong>
+                <span>Platform</span>
+              </div>
+            </div>
+            <div class="project__links">
+              <a href="https://github.com/DedeuDev/Vermins" target="_blank" rel="noopener">Source (team repo) →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media">
+            <span class="project__badge">Playable on itch.io</span>
+            <img src="assets/projects/DSOH_Gameplay.webp" alt="Dark Side of Horror gameplay: co-op players fight a zombie wave" loading="lazy" />
           </div>
           <div class="project__body">
             <h3>Dark Side of Horror</h3>
             <p class="project__meta">Lead Programmer · 2025</p>
             <p>
-              A 1–4 player local co-op wave-survival shooter, released publicly
-              on itch.io. I led programming: player controller, data-driven
-              weapons, perks, co-op revive, and a wave director that scales to
-              the party.
+              A 1–4 player local co-op wave-survival shooter made by a PUC Minas
+              team and released publicly on itch.io. I led the programming:
+              player controller, data-driven
+              weapons, perks, co-op revive, and waves that scale with the round
+              and the number of players.
             </p>
             <p class="project__tech-label">Technologies Used:</p>
             <ul class="tag-row">
@@ -193,56 +256,25 @@
             <div class="project__links">
               <a href="https://ian-wb.itch.io/dark-side-of-horror" target="_blank" rel="noopener">Play the build →</a>
               <a href="https://www.youtube.com/watch?v=KaRmbNnXc-o" target="_blank" rel="noopener">Trailer →</a>
+              <a href="https://github.com/Ian-WB/DarkSideOfHorror" target="_blank" rel="noopener">Source (team snapshot) →</a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
           <div class="project__media">
-            <span class="project__badge">Featured</span>
-            <img src="assets/projects/Feneco_Gameplay.png" alt="Feneco gameplay" loading="lazy" />
-          </div>
-          <div class="project__body">
-            <h3>Feneco</h3>
-            <p class="project__meta">Gameplay Programmer · 2024</p>
-            <p>
-              A 3D Souls-style action-RPG. I built the player and enemy state
-              machines, viewport-space lock-on targeting, NavMesh pursuit,
-              ledge climbing, and the inventory system.
-            </p>
-            <p class="project__tech-label">Technologies Used:</p>
-            <ul class="tag-row">
-              <li>Unity</li><li>C#</li><li>State machines</li><li>Lock-on</li><li>NavMesh</li><li>Cinemachine</li>
-            </ul>
-            <div class="project__footer">
-              <div class="project__footer-col">
-                <strong>PUC Minas</strong>
-                <span>School</span>
-              </div>
-              <div class="project__footer-col">
-                <strong>PC</strong>
-                <span>Platform</span>
-              </div>
-            </div>
-            <div class="project__links">
-              <a href="https://www.youtube.com/watch?v=W-_Q3oEN8Sc" target="_blank" rel="noopener">Trailer →</a>
-              <a href="https://github.com/SauloSouza27/Feneco" target="_blank" rel="noopener">Source →</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project reveal">
-          <div class="project__media">
-            <span class="project__badge">Featured</span>
-            <img src="assets/projects/LostInTales_Gameplay.png" alt="Lost in Tales gameplay" loading="lazy" />
+            <span class="project__badge">Build on itch.io</span>
+            <img src="assets/projects/LostInTales_Gameplay.webp" alt="Lost in Tales gameplay: the player on a grid puzzle level" loading="lazy" />
           </div>
           <div class="project__body">
             <h3>Lost in Tales</h3>
             <p class="project__meta">Gameplay Programmer · 2023</p>
             <p>
-              A mobile 3D puzzle game woven from classic folktales. I built the
-              touch-driven player controller (tap-to-move across a multi-layer
-              grid) and the Sokoban block-pushing system.
+              A mobile 3D puzzle game inspired by classic fairy tales, made by a
+              PUC Minas team. With teammates, I built the touch-driven player
+              controller
+              (tap-to-move across a multi-layer grid) and the Sokoban
+              block-pushing system.
             </p>
             <p class="project__tech-label">Technologies Used:</p>
             <ul class="tag-row">
@@ -260,21 +292,23 @@
             </div>
             <div class="project__links">
               <a href="https://luccaoliveira.itch.io/lost-in-tales-mobile-game" target="_blank" rel="noopener">Play / download →</a>
+              <a href="https://github.com/Ian-WB/Lost-In-Tales" target="_blank" rel="noopener">Source (team snapshot) →</a>
             </div>
           </div>
         </article>
 
         <article class="project reveal">
           <div class="project__media">
-            <span class="project__badge">Featured</span>
-            <img src="assets/projects/SurvivalChaos_Gameplay.png" alt="Survival Chaos gameplay" loading="lazy" />
+            <span class="project__badge">2023 original</span>
+            <img src="assets/projects/SurvivalChaos_Gameplay.webp" alt="Survival-Chaos 2023 gameplay: the player ship orbits the arena" loading="lazy" />
           </div>
           <div class="project__body">
             <h3>Survival-Chaos</h3>
             <p class="project__meta">Gameplay Programmer · 2023</p>
             <p>
-              A Resogun-inspired arena shooter where the whole world orbits a
-              shared anchor. I built the core gameplay: the orbital-motion
+              A Resogun-inspired arena shooter made by a PUC Minas team, where
+              the whole world orbits a shared anchor. I built the core gameplay:
+              the orbital-motion
               convention, enemy movement, and a three-phase boss fight.
             </p>
             <p class="project__tech-label">Technologies Used:</p>
@@ -293,7 +327,43 @@
             </div>
             <div class="project__links">
               <a href="https://www.youtube.com/watch?v=Rumc7zpHOnQ" target="_blank" rel="noopener">Trailer →</a>
-              <a href="https://github.com/Ian-WB/Survival-Chaos" target="_blank" rel="noopener">Source →</a>
+              <a href="https://github.com/Ian-WB/Survival-Chaos/tree/cbe89e4729e3eed7259e971bb76da61dac61aebf" target="_blank" rel="noopener">2023 source →</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project__media">
+            <span class="project__badge">In development</span>
+            <video class="project__loop" muted loop playsinline preload="none" poster="assets/projects/SurvivalChaosRemake_Gameplay.webp" aria-label="Survival-Chaos remake gameplay: the ship fires at enemies around the ring arena">
+              <source src="assets/projects/SurvivalChaosRemake_Loop.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <div class="project__body">
+            <h3>Survival-Chaos · 2026 remake</h3>
+            <p class="project__meta">Design &amp; direction · 2026</p>
+            <p>
+              My first university team game, rebuilt from scratch in Unity 6
+              with HDRP: a ship orbits a ring-shaped arena while waves close in,
+              ending in a boss fight. I design it, direct the work, and playtest
+              the builds.
+            </p>
+            <p class="project__tech-label">Technologies Used:</p>
+            <ul class="tag-row">
+              <li>Unity 6</li><li>HDRP</li><li>Game design</li><li>Playtesting</li>
+            </ul>
+            <div class="project__footer">
+              <div class="project__footer-col">
+                <strong>Personal project</strong>
+                <span>Type</span>
+              </div>
+              <div class="project__footer-col">
+                <strong>PC (Windows)</strong>
+                <span>Platform</span>
+              </div>
+            </div>
+            <div class="project__links">
+              <a href="https://github.com/Ian-WB/Survival-Chaos" target="_blank" rel="noopener">Repository →</a>
             </div>
           </div>
         </article>
@@ -307,11 +377,35 @@
     <div class="section__inner">
       <h2 class="section__title reveal">Engineering <span class="grad">Breakdown</span></h2>
       <p class="section__lead reveal">
-        The same four games at engineering depth: the systems I designed, the
+        The team games above at engineering depth: the systems I built, the
         decisions behind them, and the stack for each. Newest first.
       </p>
 
       <div class="timeline">
+
+        <div class="tl-item reveal">
+          <div class="tl-dot"></div>
+          <div class="tl-card">
+            <h3>Gameplay Programmer · player &amp; combat</h3>
+            <p class="tl-meta">
+              <span>Vermins</span>
+              <span>· 2026, in development</span>
+            </p>
+            <p>
+              Programmed the player character, melee combat, and loot systems
+              for an isometric action RPG with a hub city and dungeons.
+            </p>
+            <ul class="tl-list">
+              <li>Built the player character: click-to-move on the NavMesh with Diablo IV-style controls, 2D blend-tree locomotion, a contextual cursor, and target highlighting.</li>
+              <li>Built the melee combat: a three-hit combo with a finisher timed by Animation Events, a dodge roll clipped to the NavMesh edge, and camera shake.</li>
+              <li>Decoupled hit feedback with C# events: PlayerCombat raises OnAttackHit, and hit pause, impact particles, and damage numbers subscribe to it, so new feedback plugs in without touching the combat code.</li>
+              <li>Built loot and progression: potions, gold, gems, and equipment drops with rarity; equipment stats stacked on the character build; and player state carried between the hub and the dungeon, with saving.</li>
+            </ul>
+            <ul class="tag-row">
+              <li>Unity 6</li><li>C#</li><li>NavMesh</li><li>Animation Events</li><li>C# events</li><li>Loot</li><li>Save system</li>
+            </ul>
+          </div>
+        </div>
 
         <div class="tl-item reveal">
           <div class="tl-dot"></div>
@@ -322,45 +416,19 @@
               <span>· 2025</span>
             </p>
             <p>
-              Owned gameplay programming and systems architecture end to end;
+              Led gameplay programming on this PUC Minas team project;
               everything below is live in the public itch.io build.
             </p>
             <ul class="tl-list">
-              <li>Built the player controller end to end: movement, rotation, Animator integration, a stamina system (drain / regen / cooldown), and weapon-hand IK via Animation Rigging's TwoBoneIK constraint.</li>
-              <li>Designed a data-driven weapon framework: five weapon types (Pistol, BurstRifle, MiniGun, Shotgun, Sniper), two fire modes, burst toggle, spread, and Pack-A-Punch upgrade tiers, all from shared ScriptableObject definitions, so a new weapon is data, not code.</li>
+              <li>Built the player controller end to end: movement, rotation, Animator integration, a stamina system (drain, regen, cooldown), and weapon-hand IK via Animation Rigging's Two-Bone IK constraint.</li>
+              <li>Designed a data-driven weapon framework: five weapon types (Pistol, BurstRifle, MiniGun, Shotgun, Sniper), two fire modes, a burst toggle, spread, and upgrade tiers, all from shared ScriptableObject definitions, so a new weapon is data, not code.</li>
               <li>Built the perk system: perk machines in the world, effects feeding back into movement and stats.</li>
               <li>Built the co-op down-and-revive flow, including multi-player input handoff on respawn.</li>
-              <li>Wrote a generic object pool keyed by prefab; bullets, pickups, and VFX reuse it, keeping dozens of actors on screen without instantiate/destroy churn.</li>
-              <li>Rebuilt the wave director around a Black Ops 2-style formula: zombie count and health curves, ranged-enemy progression, and per-zombie speed tiers, all scaling to party size, plus a mid-match respawn flow.</li>
+              <li>Wrote a generic object pool keyed by prefab, so bullets, pickups, and VFX are reused instead of created and destroyed.</li>
+              <li>Built enemy targeting and wave scaling: enemies chase the closest player who is not downed, and the wave system sets the enemy count from the round and the number of players, scales health per round, and assigns four speed tiers.</li>
             </ul>
             <ul class="tag-row">
               <li>Unity 6</li><li>C#</li><li>Local co-op</li><li>Weapons</li><li>Co-op revive</li><li>Perks</li><li>Pooling</li><li>Wave system</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item reveal">
-          <div class="tl-dot"></div>
-          <div class="tl-card">
-            <h3>Gameplay Programmer · state machines &amp; lock-on</h3>
-            <p class="tl-meta">
-              <span>Feneco</span>
-              <span>· 2024</span>
-            </p>
-            <p>
-              Owned the state-machine architecture and the systems that make
-              Souls-style combat read correctly on screen.
-            </p>
-            <ul class="tl-list">
-              <li>Built finite state machines for the player and enemies from shared abstract base states: six player states (FreeLook, Targeting, Jumping, Falling, Attacking, Hanging) and six enemy states (Idle, Patrol, Chase, Attack, Impact, Dead).</li>
-              <li>Built lock-on targeting: viewport-space selection (closest to screen center) wired into a Cinemachine TargetGroup, so the camera frames both fighters the way the genre demands.</li>
-              <li>Implemented NavMesh-driven pursuit with a clean split of duties: the agent computes the path, the CharacterController applies the motion.</li>
-              <li>Built ForceReceiver, an impact/knockback layer that composes external forces with character motion and disables the NavMeshAgent during knockback, so physics and pathfinding never fight.</li>
-              <li>Layered a ledge-climb mechanic (LedgeDetector + PlayerHangingState) onto the state machine.</li>
-              <li>Built the inventory and equip system (gameplay logic and UI) from scratch.</li>
-            </ul>
-            <ul class="tag-row">
-              <li>Unity</li><li>C#</li><li>State machines</li><li>Lock-on</li><li>NavMesh</li><li>Cinemachine</li><li>Inventory</li><li>Ledge climb</li>
             </ul>
           </div>
         </div>
@@ -374,12 +442,13 @@
               <span>· 2023</span>
             </p>
             <p>
-              Owned the two systems the player touches most on this mobile
-              folktale puzzler: the controller and the puzzle mechanic.
+              Worked with teammates on the two systems the player touches most
+              in this mobile 3D puzzle game: the controller and the puzzle
+              mechanic.
             </p>
             <ul class="tl-list">
-              <li>Built the touch-driven player controller: finger raycast to grid tile, tap-to-move via coroutine, multi-layer (height) navigation with climb and jump, and Animator integration (IsMoving / IsJumping / IsClimbing / IsPushing / IsHolding).</li>
-              <li>Built the Sokoban block-pushing system: selection, push/pull adjacency rules, collision rollback when a block can't move, and emissive feedback on the selected block.</li>
+              <li>Touch-driven player controller: finger raycast to a grid tile, tap-to-move, multi-layer (height) navigation with climb and jump, Animator integration, and the on-screen climb button.</li>
+              <li>Sokoban block pushing: selection, push and pull adjacency rules, and collision rollback when a block can't move.</li>
             </ul>
             <ul class="tag-row">
               <li>Unity</li><li>C#</li><li>Mobile</li><li>Touch input</li><li>Grid navigation</li><li>Sokoban</li>
@@ -421,8 +490,9 @@
       <h2 class="section__title">Get in <span class="grad">touch</span></h2>
       <p class="section__lead">
         Looking for an entry-level, trainee, or internship role in Unity
-        gameplay or engine programming. Want to walk through any system on
-        this page, code included? I'm easy to reach.
+        gameplay programming, remote or in João Pessoa. Want to walk through
+        any gameplay system I built on this page, code included? I'm easy to
+        reach.
       </p>
       <div class="contact-card">
         <a class="contact-row" href="mailto:ian.wb1@hotmail.com">
@@ -437,6 +507,10 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.06 11.06 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.56C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
           <span>github.com/Ian-WB</span>
         </a>
+        <a class="contact-row" href="assets/Ian_Wanderley_Resume.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+          <span>Resume (PDF)</span>
+        </a>
         <div class="contact-row contact-row--static">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
           <span>João Pessoa, Brazil</span>
@@ -445,9 +519,11 @@
     </div>
   </section>
 
+  </main>
+
   <!-- ============ FOOTER ============ -->
   <footer class="footer">
-    <p>© <span id="year"></span> Ian Wanderley</p>
+    <p>© <span id="year">2026</span> Ian Wanderley</p>
   </footer>
 
   <script src="script.js"></script>

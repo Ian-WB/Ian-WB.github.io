@@ -1,6 +1,6 @@
 /* ==========================================================
-   Ian Wanderley — Portfolio
-   Plain HTML/CSS/JS. Dark theme, cyan accent.
+   Ian Wanderley · Portfolio
+   Plain HTML/CSS/JS. Dark theme, violet accent.
    ========================================================== */
 
 /* ---------- Design tokens ---------- */
@@ -14,10 +14,11 @@
 
   --text:      #e6e9ef;
   --text-dim:  #98a1b1;
-  --text-mute: #6b7385;
+  --text-mute: #828b9e;
 
-  --accent:    #8b5cf6;
-  --accent-2:  #c084fc;
+  --accent:      #8b5cf6;
+  --accent-2:    #c084fc;
+  --accent-text: #a78bfa;  /* accent for small text: passes WCAG AA on the cards */
   --gradient:  linear-gradient(135deg, #8b5cf6 0%, #c084fc 100%);
 
   --shadow-1:  0 1px 0 rgba(255,255,255,0.04) inset, 0 8px 24px rgba(0,0,0,0.35);
@@ -58,6 +59,15 @@ img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 ul { padding: 0; margin: 0; list-style: none; }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+/* Anchor jumps land below the fixed nav */
+section[id] { scroll-margin-top: 5rem; }
+
 ::selection { background: rgba(139, 92, 246, 0.35); color: white; }
 
 /* ---------- Utility ---------- */
@@ -97,6 +107,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   font-weight: 700;
   letter-spacing: -.01em;
   color: var(--text);
+  white-space: nowrap;
 }
 .nav__logo svg {
   width: 22px;
@@ -171,6 +182,7 @@ ul { padding: 0; margin: 0; list-style: none; }
 .hero {
   position: relative;
   min-height: 100vh;
+  min-height: min(100svh, 960px);
   display: grid;
   place-items: center;
   text-align: center;
@@ -402,7 +414,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   margin-bottom: 1rem;
 }
 .focus-card__icon svg { width: 20px; height: 20px; }
-.focus-card h4 { font-size: 1.05rem; margin: 0 0 .5rem; letter-spacing: -.01em; }
+.focus-card h3 { font-size: 1.05rem; margin: 0 0 .5rem; letter-spacing: -.01em; }
 .focus-card p { color: var(--text-dim); margin: 0; font-size: .92rem; }
 
 /* ---------- Projects ---------- */
@@ -431,7 +443,8 @@ ul { padding: 0; margin: 0; list-style: none; }
   background: #000;
   overflow: hidden;
 }
-.project__media img {
+.project__media img,
+.project__media video {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -439,16 +452,39 @@ ul { padding: 0; margin: 0; list-style: none; }
   object-fit: cover;
   transition: transform var(--t);
 }
-.project:hover .project__media img {
+.project:hover .project__media img,
+.project:hover .project__media video {
   transform: scale(1.02);
 }
+/* Pause / play button that script.js adds to each gameplay loop */
+.project__loop-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(7, 9, 15, 0.65);
+  color: var(--text);
+  font: 600 .75rem/1 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+}
+.project__loop-toggle:hover { border-color: rgba(139, 92, 246, 0.55); }
+.project__loop-toggle:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 2px; }
+.project__loop-toggle svg { width: 11px; height: 11px; }
+/* Dark pill so the label stays readable over any gameplay frame */
 .project__badge {
   position: absolute;
   top: 1rem;
   left: 1rem;
-  background: rgba(139, 92, 246, 0.18);
-  color: var(--accent);
-  border: 1px solid rgba(139, 92, 246, 0.35);
+  background: rgba(7, 9, 15, 0.78);
+  color: #d8b4fe;
+  border: 1px solid rgba(192, 132, 252, 0.4);
   padding: .35rem .75rem;
   border-radius: 999px;
   font-size: .78rem;
@@ -456,34 +492,6 @@ ul { padding: 0; margin: 0; list-style: none; }
   z-index: 2;
   backdrop-filter: blur(6px);
 }
-.project__placeholder {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  gap: .75rem;
-  color: var(--text-mute);
-  font-size: .85rem;
-  text-align: center;
-  background:
-    repeating-linear-gradient(
-      45deg,
-      transparent 0,
-      transparent 18px,
-      rgba(255,255,255,0.02) 18px,
-      rgba(255,255,255,0.02) 36px
-    );
-}
-.project__placeholder svg { width: 48px; height: 48px; opacity: .35; }
-.project__placeholder::after {
-  content: attr(data-label);
-  display: block;
-  max-width: 80%;
-  font-size: .8rem;
-  color: var(--text-mute);
-  margin-top: -.25rem;
-}
-.project__placeholder > span { display: none; } /* using ::after with data-label instead */
 
 .project__body {
   padding: 1.15rem 1.4rem;
@@ -498,7 +506,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   letter-spacing: -.01em;
 }
 .project__meta {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: .9rem;
   margin: 0;
   font-weight: 600;
@@ -545,7 +553,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   padding-top: .35rem;
 }
 .project__links a {
-  color: var(--accent);
+  color: var(--accent-text);
   font-weight: 600;
   font-size: .88rem;
   transition: color var(--t), transform var(--t);
@@ -632,7 +640,7 @@ ul { padding: 0; margin: 0; list-style: none; }
   letter-spacing: -.01em;
 }
 .tl-meta {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: .9rem;
   margin: 0;
   display: flex;
@@ -746,18 +754,22 @@ ul { padding: 0; margin: 0; list-style: none; }
     border-bottom: 1px solid var(--border);
   }
   .nav__menu.is-open a:last-child { border-bottom: 0; }
+  .nav__inner { gap: .75rem; }
   .nav__social { margin-left: auto; }
+  .nav__social, .nav__toggle { flex-shrink: 0; }
   .nav__toggle { display: flex; }
 
   .about-card { grid-template-columns: 1fr; gap: 2rem; }
 
   /* Projects collapse to a stacked single-column layout on mobile */
   .project { grid-template-columns: 1fr; }
+  /* The media is absolutely positioned, so give it its own height here */
+  .project__media { aspect-ratio: 16 / 9; }
   .project__body {
     border-left: none;
     border-top: 1px solid var(--border);
   }
-  .project__footer { grid-template-columns: 1fr; gap: 1rem; }
+  .project__loop-toggle { min-height: 36px; padding: .45rem .85rem; }
 
   /* Timeline collapses to a single left-aligned column on mobile */
   .timeline { padding-left: 2rem; }

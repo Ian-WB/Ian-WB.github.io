@@ -1,5 +1,5 @@
 /* ==========================================================
-   Ian Wanderley — Portfolio
+   Ian Wanderley · Portfolio
    Smooth scroll, scroll-spy nav, reveal animations, mobile menu.
    ========================================================== */
 
@@ -27,10 +27,17 @@
       const isOpen = navMenu.classList.toggle('is-open');
       navToggle.setAttribute('aria-expanded', String(isOpen));
     });
+    const closeMenu = () => {
+      navMenu.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    };
     navMenu.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') {
-        navMenu.classList.remove('is-open');
-        navToggle.setAttribute('aria-expanded', 'false');
+      if (e.target.tagName === 'A') closeMenu();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navMenu.classList.contains('is-open')) {
+        closeMenu();
+        navToggle.focus();
       }
     });
   }
@@ -43,6 +50,8 @@
     navLinks.forEach((link) => {
       const matches = link.getAttribute('href') === `#${id}`;
       link.classList.toggle('is-active', matches);
+      if (matches) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
     });
   };
 
@@ -79,5 +88,61 @@
   } else {
     // Fallback: just show everything
     revealTargets.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  /* ---------- Gameplay loops: play while on screen, with a pause button ---------- */
+  // Without JS, or with reduced motion, the poster frame is all that shows.
+  const loops = document.querySelectorAll('video.project__loop');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (loops.length && !reduceMotion && 'IntersectionObserver' in window) {
+    const ICON_PAUSE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>';
+    const ICON_PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
+
+    loops.forEach((video) => {
+      video.muted = true; // some WebKit builds only autoplay when muted is set from JS too
+      video.dataset.userPaused = 'false';
+      const title = video.closest('.project')?.querySelector('h3')?.textContent.trim() || 'Project';
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'project__loop-toggle';
+
+      // The label follows what the video is really doing, so a blocked autoplay shows "Play"
+      const render = () => {
+        const paused = video.paused;
+        button.innerHTML = (paused ? ICON_PLAY : ICON_PAUSE) + (paused ? 'Play' : 'Pause');
+        button.setAttribute('aria-label', `${paused ? 'Play' : 'Pause'} ${title} gameplay video`);
+      };
+      button.addEventListener('click', () => {
+        if (video.paused) {
+          video.dataset.userPaused = 'false';
+          video.preload = 'auto';
+          video.play().catch(render);
+        } else {
+          video.dataset.userPaused = 'true';
+          video.pause();
+        }
+      });
+      video.addEventListener('play', render);
+      video.addEventListener('pause', render);
+      render();
+      video.parentElement.appendChild(button);
+    });
+
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (entry.isIntersecting && video.dataset.userPaused !== 'true') {
+            video.preload = 'auto';
+            video.play().catch(() => video.pause());
+          } else {
+            video.pause();
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+    loops.forEach((video) => watcher.observe(video));
   }
 })();
